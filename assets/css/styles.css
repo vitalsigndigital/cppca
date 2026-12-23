@@ -424,6 +424,14 @@ body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
 .tier__price { font-family: var(--f-display); font-size: 3rem; font-weight: 600; line-height: 1; margin: .5rem 0; color: var(--ink); font-variant-numeric: lining-nums; }
 .tier__price small { font-family: var(--f-body); font-size: .9rem; font-weight: 600; color: var(--ink-3); }
 .tier p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
+/* two classes, so the generic `.tier p` above can't shrink the name and price */
+.tier .tier__name { font-size: .8rem; color: var(--green-600); }
+.tier .tier__price { font-size: 3rem; margin: .5rem 0; color: var(--ink); }
+/* membership page: the card is a link that picks that option in the form */
+.tier--pick { display: block; text-decoration: none; transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease); }
+.tier--pick .link-arrow { margin-top: 1rem; }
+.tier--pick:hover { border-color: var(--green-600); box-shadow: var(--sh-2); }
+.tier--pick.is-selected { border-color: var(--green-600); background: var(--green-50); box-shadow: inset 0 0 0 1px var(--green-600), var(--sh-2); }
 
 /* documents */
 .docs { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
@@ -444,6 +452,7 @@ body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
 .year__when { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .year__item h3 { font-size: 1.2rem; margin: .4rem 0 .35rem; }
 .year__item p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
+.year__item .year__when { font-size: .75rem; color: var(--accent); }
 
 /* FAQ */
 .faq { border-top: 1px solid var(--line); }
@@ -529,6 +538,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .gloss__term { font-family: var(--f-display); font-size: 1.25rem; font-weight: 600; margin: .4rem 0 .1rem; }
 .gloss__gloss { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
 .gloss__item p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
+.gloss__item .gloss__term { font-size: 1.25rem; color: var(--ink); margin: .4rem 0 .1rem; }
+.gloss__item .gloss__gloss { font-size: .78rem; color: var(--accent); margin-bottom: .6rem; }
 
 /* footer */
 .site-footer { background: var(--green-950); color: var(--on-dark-muted); font-size: var(--fs-sm); position: relative; }

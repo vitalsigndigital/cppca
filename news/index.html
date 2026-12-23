@@ -394,6 +394,12 @@ body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
 .tier__price { font-family: var(--f-display); font-size: 3rem; font-weight: 600; line-height: 1; margin: .5rem 0; color: var(--ink); font-variant-numeric: lining-nums; }
 .tier__price small { font-family: var(--f-body); font-size: .9rem; font-weight: 600; color: var(--ink-3); }
 .tier p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
+.tier .tier__name { font-size: .8rem; color: var(--green-600); }
+.tier .tier__price { font-size: 3rem; margin: .5rem 0; color: var(--ink); }
+.tier--pick { display: block; text-decoration: none; transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease); }
+.tier--pick .link-arrow { margin-top: 1rem; }
+.tier--pick:hover { border-color: var(--green-600); box-shadow: var(--sh-2); }
+.tier--pick.is-selected { border-color: var(--green-600); background: var(--green-50); box-shadow: inset 0 0 0 1px var(--green-600), var(--sh-2); }
 .docs { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
 .docs li { margin: 0; }
 .docs a { display: grid; grid-template-columns: 40px 1fr auto; gap: .9rem; align-items: center; padding: .85rem 1rem; border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: border-color var(--t) var(--ease), box-shadow var(--t) var(--ease); min-height: 60px; }
@@ -410,6 +416,7 @@ body { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
 .year__when { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
 .year__item h3 { font-size: 1.2rem; margin: .4rem 0 .35rem; }
 .year__item p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
+.year__item .year__when { font-size: .75rem; color: var(--accent); }
 .faq { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; font-family: var(--f-display); font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem); font-weight: 600; color: var(--ink); min-height: 44px; }
@@ -481,6 +488,8 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .gloss__term { font-family: var(--f-display); font-size: 1.25rem; font-weight: 600; margin: .4rem 0 .1rem; }
 .gloss__gloss { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
 .gloss__item p { color: var(--text-muted); font-size: var(--fs-sm); margin: 0; }
+.gloss__item .gloss__term { font-size: 1.25rem; color: var(--ink); margin: .4rem 0 .1rem; }
+.gloss__item .gloss__gloss { font-size: .78rem; color: var(--accent); margin-bottom: .6rem; }
 .site-footer { background: var(--green-950); color: var(--on-dark-muted); font-size: var(--fs-sm); position: relative; }
 .site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; background: var(--green-950); -webkit-mask: linear-gradient(90deg, #000 0 60%, transparent 60% 100%) 0 0 / 30px 100% repeat-x; mask: linear-gradient(90deg, #000 0 60%, transparent 60% 100%) 0 0 / 30px 100% repeat-x; }
 .site-footer a { color: var(--on-dark); text-decoration: none; }
@@ -510,7 +519,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .year--stack { grid-template-columns: 1fr !important; }
 </style>
 <script>document.documentElement.classList.add("js");setTimeout(function(){document.querySelectorAll(".reveal:not(.is-in)").forEach(function(e){e.classList.add("is-now","is-in")})},3000);</script>
-<script src="../assets/js/main.js?v=674156e32c" defer></script>
+<script src="../assets/js/main.js?v=f3fdeeb660" defer></script>
 <!-- Analytics: GA4 placeholder — paste the real snippet with its Measurement ID (G-XXXXXXXXXX) here once CPPCA has a GA4 property. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://www.cppca.ca/#organization","@type":"NGO","name":"Canadian Pakistani Pakhtoon Community Association","url":"https://www.cppca.ca/"},{"@type":"CollectionPage","@id":"https://www.cppca.ca/news/#webpage","url":"https://www.cppca.ca/news/","name":"News, Reports & Event Accounts | CPPCA","description":"Latest CPPCA news, the Accomplishments 2023–2025 report, the President's mid-term video report, and the published accounts of CPPCA events.","isPartOf":{"@id":"https://www.cppca.ca/#website"},"about":{"@id":"https://www.cppca.ca/#organization"},"inLanguage":"en-CA","dateModified":"2026-10-13","primaryImageOfPage":{"@type":"ImageObject","url":"https://www.cppca.ca/assets/images/og-default.jpg"},"breadcrumb":{"@id":"https://www.cppca.ca/news/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://www.cppca.ca/news/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.cppca.ca/"},{"@type":"ListItem","position":2,"name":"About","item":"https://www.cppca.ca/about/"},{"@type":"ListItem","position":3,"name":"News & reports","item":"https://www.cppca.ca/news/"}]}]}</script>
 <style>.pv-ribbon{position:relative;z-index:95;background:#c9a46a;color:#061c13;font:600 12.5px/1.45 "Plus Jakarta Sans",Arial,sans-serif;text-align:center;padding:7px 16px;letter-spacing:.01em}.pv-ribbon a{color:#061c13;text-decoration:underline}.docs a[aria-disabled]{opacity:.55;cursor:default}</style>

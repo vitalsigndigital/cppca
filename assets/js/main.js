@@ -141,7 +141,9 @@
         .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
         .then(function (d) {
           if (d && d.ok) {
-            status.textContent = form.getAttribute("data-success") || "Thank you — your message has been sent.";
+            var pay = form.querySelector('input[name="payment"]:checked');
+            var monthly = pay && pay.value.indexOf("Monthly") === 0 && form.getAttribute("data-success-monthly");
+            status.textContent = monthly || form.getAttribute("data-success") || "Thank you — your message has been sent.";
             status.className = "form__status is-ok";
             form.reset();
           } else { throw new Error(d && d.error); }
@@ -153,6 +155,36 @@
         .then(function () { btn.removeAttribute("aria-busy"); status.focus && status.focus(); });
     });
   });
+
+  /* membership: the price cards pick the matching option in the form; the link itself jumps to the form */
+  var picks = document.querySelectorAll("[data-tier]");
+  if (picks.length) {
+    var radios = document.querySelectorAll('input[name="membership_type"]');
+    var radioFor = function (tier) {
+      return Array.prototype.filter.call(radios, function (r) { return r.value.indexOf(tier) === 0; })[0];
+    };
+    var syncPicks = function () {
+      picks.forEach(function (c) {
+        var tier = c.getAttribute("data-tier"), r = radioFor(tier), on = !!(r && r.checked);
+        c.classList.toggle("is-selected", on);
+        c.querySelector("[data-cue]").textContent = on ? "Selected — continue to the form" : "Choose " + tier;
+      });
+    };
+    picks.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var r = radioFor(c.getAttribute("data-tier"));
+        if (!r) return;
+        r.checked = true;
+        var field = r.closest(".field");
+        if (field) field.classList.remove("is-invalid");
+        syncPicks();
+        r.focus({ preventScroll: true });
+      });
+    });
+    radios.forEach(function (r) { r.addEventListener("change", syncPicks); });
+    if (radios[0] && radios[0].form) radios[0].form.addEventListener("reset", function () { setTimeout(syncPicks, 0); });
+    syncPicks();
+  }
 
   /* current year, computed at view time in CPPCA's timezone (never written at build time) */
   var y = document.querySelectorAll("[data-year]");
