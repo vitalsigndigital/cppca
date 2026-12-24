@@ -163,7 +163,20 @@
     var radioFor = function (tier) {
       return Array.prototype.filter.call(radios, function (r) { return r.value.indexOf(tier) === 0; })[0];
     };
+    /* family member counts: asked (and required) only for a family membership */
+    var family = document.querySelector("[data-family]");
+    var syncFamily = function () {
+      if (!family) return;
+      var r = radioFor("Family"), on = !!(r && r.checked);
+      family.hidden = !on;
+      family.querySelectorAll("input").forEach(function (i) {
+        i.disabled = !on; /* disabled fields are neither validated nor sent */
+        i.required = on && !i.hasAttribute("data-optional");
+        if (!on) i.closest(".field").classList.remove("is-invalid");
+      });
+    };
     var syncPicks = function () {
+      syncFamily();
       picks.forEach(function (c) {
         var tier = c.getAttribute("data-tier"), r = radioFor(tier), on = !!(r && r.checked);
         c.classList.toggle("is-selected", on);
