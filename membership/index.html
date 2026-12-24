@@ -603,14 +603,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
     <fieldset class="field"><legend>Membership type <span class="req">*</span></legend><div class="options">
       <label><input type="radio" name="membership_type" value="Individual — $60/year" required> Individual · $60/yr</label>
       <label><input type="radio" name="membership_type" value="Family — $120/year"> Family · $120/yr</label></div><p class="err">Please choose a membership type.</p></fieldset>
-    <fieldset class="family" data-family><legend>Your family</legend>
-      <div class="field"><label for="m-spouse">Spouse's full name</label><input id="m-spouse" name="spouse_name" autocomplete="off" data-optional><p class="help">Leave blank if this doesn't apply.</p></div>
-      <p class="family__sub">How many people, including you?</p>
-      <div class="form__row form__row--pair">
-        <div class="field"><label for="m-adults">Adults (18+) <span class="req">*</span></label><input id="m-adults" name="family_adults_18_plus" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="e.g. 2"><p class="err">Enter a number from 1 to 20.</p></div>
-        <div class="field"><label for="m-children">Under 18 <span class="req">*</span></label><input id="m-children" name="family_children_under_18" type="number" inputmode="numeric" min="0" max="20" step="1" placeholder="e.g. 3"><p class="err">Enter a number from 0 to 20.</p></div>
-      </div>
-      <p class="help">Enter 0 if there are no children under 18.<noscript> Fill in this section for family membership only.</noscript></p></fieldset>
     <fieldset class="field"><legend>How will you pay?</legend><div class="options">
       <label><input type="radio" name="payment" value="Annual e-Transfer" checked> Annually by e-Transfer</label>
       <label><input type="radio" name="payment" value="Monthly withdrawal"> Monthly withdrawal</label></div></fieldset>
@@ -619,6 +611,14 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
       <div class="field"><label for="m-phone">Phone <span class="req">*</span></label><input id="m-phone" name="phone" type="tel" autocomplete="tel" required><p class="err">Please enter a phone number.</p></div>
     </div>
     <div class="field"><label for="m-email">Email <span class="req">*</span></label><input id="m-email" name="email" type="email" autocomplete="email" required><p class="err">Please enter a valid email address.</p></div>
+    <fieldset class="family" data-family><legend>Your family</legend>
+      <div class="field"><label for="m-spouse">Spouse's full name</label><input id="m-spouse" name="spouse_name" autocomplete="off" data-optional><p class="help">Leave blank if this doesn't apply.</p></div>
+      <p class="family__sub">How many people, including you?</p>
+      <div class="form__row form__row--pair">
+        <div class="field"><label for="m-adults">Adults (18+) <span class="req">*</span></label><input id="m-adults" name="family_adults_18_plus" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="e.g. 2"><p class="err">Enter a number from 1 to 20.</p></div>
+        <div class="field"><label for="m-children">Under 18 <span class="req">*</span></label><input id="m-children" name="family_children_under_18" type="number" inputmode="numeric" min="0" max="20" step="1" placeholder="e.g. 3"><p class="err">Enter a number from 0 to 20.</p></div>
+      </div>
+      <p class="help">Enter 0 if there are no children under 18.<noscript> Fill in this section for family membership only.</noscript></p></fieldset>
     <fieldset class="group"><legend>Home address</legend>
       <div class="form__row form__row--street">
         <div class="field"><label for="m-street">Street address <span class="req">*</span></label><input id="m-street" name="address_street" autocomplete="address-line1" required><p class="err">Please enter your street address.</p></div>
